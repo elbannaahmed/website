@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════
    Wind turbine: interactive CAD viewer + test-data charts.
-   Meshes in assets/turbine/turbine.bin come straight from the
+   Meshes in assets/turbine/mesh.js come straight from the
    SolidWorks files (tessellated display data, inches).
    ══════════════════════════════════════════════════════════════ */
 const $ = (s, el = document) => el.querySelector(s);
@@ -93,8 +93,16 @@ drawPower(); drawStiff();
 const view = $("#tb-view");
 if (view) {
   let started = false;
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !started) { started = true; io.disconnect(); boot().catch(err => { $("#tb-load").textContent = "couldn’t load the 3D model"; console.error(err); }); } }, { rootMargin: "400px 0px" });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !started) { started = true; io.disconnect(); boot().catch(err => { console.error(err); showStill(); }); } }, { rootMargin: "400px 0px" });
   io.observe(view);
+}
+
+/* only when the browser can't run 3D: swap the viewer for a still picture and hide the controls that need it */
+function showStill(){
+  const img = new Image(); img.className = "tb-still"; img.alt = "The assembled wind turbine: lattice tower, DC motor and three-blade rotor";
+  img.src = "assets/portfolio/turbine-still.png"; view.appendChild(img);
+  for (const s of ["#tb-canvas", "#tb-load", "#tb-hint", "#tb-read", "#tb-labels", ".tb-ctrl"]) $(s)?.remove();
+  $(".tb-cap").textContent = "The full SolidWorks assembly, pulled from our CAD files.";
 }
 
 async function boot(){
