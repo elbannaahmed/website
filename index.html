@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 /* ───────────────────────── tokens ───────────────────────── */
 :root{
@@ -42,7 +43,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .4s,color .4s;overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-ligatures:no-common-ligatures;transition:background .4s,color .4s;overflow-x:hidden}
 ::selection{background:var(--accent);color:var(--on-accent)}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
@@ -225,6 +226,10 @@ h2 .ht{position:relative;display:inline-block}
 .proj .links{display:flex;gap:10px;flex-wrap:wrap}
 .statwall{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
 .statwall.s4{grid-template-columns:repeat(4,1fr)}
+.statwall.s3{grid-template-columns:repeat(3,1fr)}
+.statwall.skills b{font-size:clamp(24px,2.3vw,32px)}
+.statwall.skills span{font-size:15px;color:var(--ink);opacity:.8}
+.tb-data.in-more{border-top:0;margin:0 0 8px}
 .statwall div{padding:22px 22px 20px;border-right:1px solid var(--line)}
 .statwall div:last-child{border-right:0}
 .statwall b{display:block;font-family:var(--pixel);font-weight:600;font-size:clamp(28px,2.8vw,40px);line-height:1;color:var(--accent)}
@@ -266,6 +271,9 @@ h2 .ht{position:relative;display:inline-block}
 @media (max-width:760px){
   .proj-head{padding:24px 20px 20px}
   .statwall,.statwall.s4{grid-template-columns:1fr 1fr}
+  .statwall.s3{grid-template-columns:1fr}
+  .statwall.s3 div{border-right:0;border-bottom:1px solid var(--line)!important}
+  .statwall.s3 div:last-child{border-bottom:0!important}
   .statwall div{border-bottom:1px solid var(--line)}
   .statwall div:nth-child(2n){border-right:0}
   .statwall div:nth-last-child(-n+2){border-bottom:0}
@@ -368,16 +376,8 @@ footer{padding:130px 0 140px;color:var(--muted)}
 }
 /* ── laptop: horizontal layout ── */
 @media (min-width:1000px){
-  .hero{padding:96px 0 130px}
-  .hero .wide{max-width:1380px}
-  .hero-grid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(56px,8vw,120px);align-items:center}
-  .hero-side{justify-self:end;width:400px}
-  h1#name{width:auto;white-space:nowrap;font-size:clamp(46px,calc(4.4vw + 4px),84px)}
   .d-only{display:block}
   .m-only{display:none!important}
-  .phone{margin:0;box-shadow:8px 8px 0 var(--ink)}
-  .thread{height:clamp(250px,calc(100svh - 480px),380px);min-height:0;overflow-y:auto;scrollbar-width:none}
-  .thread::-webkit-scrollbar{display:none}
   .split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:start}
   .split-head{position:sticky;top:96px}
   .split h2{font-size:clamp(40px,3.8vw,54px);flex-wrap:nowrap}
@@ -400,12 +400,141 @@ footer{padding:130px 0 140px;color:var(--muted)}
   #pf .nums.n3 div:nth-child(3){grid-column:1/-1}
   #pf .nums b{font-size:32px}
 }
-@media (max-width:999px){
-  .hero{display:block;padding:0;min-height:0}
-  .hero-main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 120px}
-  .hero-side{padding:40px 0 0}
-  .hero-side .phone{margin-top:30px}
+
+
+/* ── engineering: turbine ── */
+.statwall .todo b,.statwall .todo span{color:#e5532d}
+.statwall .todo{outline:2px dashed #e5532d;outline-offset:-6px}
+.tb-body{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start}
+.tb-sec + .tb-sec{margin-top:28px}
+.tb-sec h4{font-family:var(--pixel);font-weight:600;font-size:19px;color:var(--accent);margin-bottom:10px}
+.tb-sec ul{list-style:none}
+.tb-sec li{position:relative;padding-left:20px;margin:8px 0;font-size:16px;line-height:1.62}
+.tb-sec li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--accent)}
+.tb-sec li.todo-li{outline:2px dashed #e5532d;outline-offset:4px}
+.tb-sec .tagset{margin-top:16px}
+.tb-vis{position:sticky;top:84px}
+.tb-view{position:relative;aspect-ratio:1/1.06;border:1px solid var(--ink);background-color:var(--bg);
+  background-image:radial-gradient(var(--line) 1px,transparent 1.3px);background-size:14px 14px;overflow:hidden;touch-action:pan-y}
+.tb-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.tb-view canvas:active{cursor:grabbing}
+.tb-labels{position:absolute;inset:0;pointer-events:none}
+.tb-labels span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--pixel);font-size:13px;padding:3px 8px 4px;
+  background:var(--ink);color:var(--bg);clip-path:var(--px);opacity:0;transition:opacity .25s steps(3)}
+.tb-labels.on span{opacity:1}
+.tb-read{position:absolute;left:12px;top:12px;display:grid;grid-template-columns:auto auto;gap:2px 14px;padding:10px 12px;background:var(--paper);border:1px solid var(--ink);
+  font-size:13px;line-height:1.35;opacity:0;transition:opacity .2s steps(2);pointer-events:none}
+.tb-read.on{opacity:1}
+.tb-read b{font-weight:500;color:var(--muted)}
+.tb-read em{font-style:normal;color:var(--ink);text-align:right}
+.tb-read .pk{grid-column:1/-1;color:var(--accent);margin-top:3px}
+.tb-hint{position:absolute;right:12px;bottom:10px;color:var(--muted);font-size:13px;pointer-events:none;transition:opacity .4s}
+.tb-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px;pointer-events:none}
+.tb-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tb-b{font-family:var(--pixel);font-size:14px;padding:7px 12px 8px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .12s steps(2),box-shadow .12s steps(2)}
+.tb-b:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.tb-b.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tb-b.icon{margin-left:auto;padding:7px 11px 8px}
+.tb-cap{color:var(--muted);font-size:14px;line-height:1.5;margin-top:12px}
+.tb-data{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.tb-chart{margin:0;padding:26px 32px 22px;border-right:1px solid var(--line);position:relative}
+.tb-chart:last-child{border-right:0}
+.tb-chart figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.tb-chart figcaption b{font-family:var(--pixel);font-weight:600;font-size:19px;color:var(--accent)}
+.tb-chart figcaption span{color:var(--muted);font-size:14px}
+.tb-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.tb-chart svg text{font-family:var(--pixel);font-size:12px;fill:var(--muted)}
+.tb-chart svg .lbl{fill:var(--ink);font-size:13px}
+.ch-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-family:var(--pixel);font-size:13px;padding:5px 9px 6px;clip-path:var(--px);white-space:nowrap;opacity:0;transform:translate(-50%,calc(-100% - 12px))}
+.ch-tip.on{opacity:1}
+.tb-photos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tb-photos figure{margin:0;grid-column:span 2}
+.tb-photos figure.wide{grid-column:span 3}
+.tb-photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--line);border-radius:6px}
+.tb-photos figure.wide img{aspect-ratio:1100/866;object-fit:cover}
+.tb-photos figcaption{margin-top:9px;font-size:14px;font-weight:600;color:var(--muted)}
+@media (max-width:760px){
+  .tb-body{grid-template-columns:1fr}
+  .tb-vis{position:static;order:-1}
+  .tb-view{aspect-ratio:1/1.1}
+  .tb-data{grid-template-columns:1fr}
+  .tb-chart{padding:22px 20px;border-right:0;border-bottom:1px solid var(--line)}
+  .tb-chart:last-child{border-bottom:0}
+  .tb-photos{grid-template-columns:1fr 1fr}
+  .tb-photos figure,.tb-photos figure.wide{grid-column:span 1}
+  .tb-photos figure.wide{grid-column:1/-1}
+  .tb-read{font-size:12px;padding:8px 10px}
 }
+/* ── logos ── */
+.lg{display:block;width:calc(var(--w)*var(--p,2)*1px);height:calc(var(--h)*var(--p,2)*1px);max-width:none;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+.on-dark,[data-theme="dark"] .on-light{display:none}
+[data-theme="dark"] .on-dark{display:block}
+.logos{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,58px);margin-top:44px;min-height:76px}
+.logos a{display:block;padding:8px;animation:driftx 7s ease-in-out infinite alternate}
+.logos a span{display:block;animation:drifty 4.6s ease-in-out infinite alternate}
+.logos a:nth-child(1){animation-duration:8.3s}
+.logos a:nth-child(2){animation-duration:6.1s;animation-delay:-2.4s}.logos a:nth-child(2) span{animation-duration:3.7s;animation-delay:-1.9s}
+.logos a:nth-child(3){animation-duration:7.4s;animation-delay:-5s}.logos a:nth-child(3) span{animation-duration:5.3s;animation-delay:-3.1s}
+.logos a:nth-child(4){animation-duration:6.7s;animation-delay:-3.6s}.logos a:nth-child(4) span{animation-duration:4.1s;animation-delay:-.8s}
+.logos a:nth-child(5){animation-duration:7.9s;animation-delay:-1.4s}.logos a:nth-child(5) span{animation-duration:4.9s;animation-delay:-2.6s}
+.logos a:hover,.logos a:hover span{animation-play-state:paused}
+.logos a:hover .lg{transform:scale(1.12)}
+@keyframes driftx{from{transform:translateX(calc(var(--dx,14px)*-1))}to{transform:translateX(var(--dx,14px))}}
+@keyframes drifty{from{transform:translateY(-12px) rotate(-3deg)}to{transform:translateY(12px) rotate(3deg)}}
+.log details{scroll-margin-top:84px}
+.log summary .d{position:relative}
+.xl{position:absolute;left:0;top:calc(100% + 18px);animation:bobxl 3.6s ease-in-out infinite alternate}
+.log details:nth-child(2n) .xl{animation-duration:4.4s;animation-delay:-2s}
+.log details:not([open]) .xl{display:none}
+@keyframes bobxl{from{transform:translate(0,-4px)}to{transform:translate(5px,5px)}}
+.log details.hit h3{animation:hit 1.8s steps(6)}
+@keyframes hit{0%,60%{color:var(--accent)}}
+.poster{position:absolute;inset:0;display:block}
+.poster img{width:100%;height:100%;object-fit:cover}
+.poster .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--on-accent);font-size:18px;padding:13px 20px 14px;border:1px solid var(--ink);box-shadow:4px 4px 0 #000}
+.poster:hover .play{transform:translate(calc(-50% - 2px),calc(-50% - 2px));box-shadow:6px 6px 0 #000}
+@media (max-width:760px){
+  .logos{--p:1.5;--dx:3px;gap:8px;margin-top:34px;min-height:60px}
+  .logos a{padding:6px 3px}
+  .xl{position:static;display:block;width:max-content;margin-top:12px}
+  .poster .play{font-size:15px;padding:9px 14px 10px}
+}
+/* ── centered hero + tablet chat (Dec 30) ── */
+.hero{min-height:0;display:block;padding:118px 0 0}
+.hero-c{display:flex;flex-direction:column;align-items:center}
+.hero-main{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.status{justify-content:center;margin:0 auto 34px}
+.hero-row{justify-content:center;position:relative}
+h1#name{text-align:center}
+.typed{justify-content:center;margin-top:24px}
+.hero-cta{justify-content:center;margin-top:26px}
+.route{margin:46px auto 0;width:min(600px,100%)}
+.meta{justify-content:center;margin-top:30px}
+.hello{width:100%;max-width:900px;margin:44px auto 0}
+.hello .side-label{text-align:left}
+.phone.tablet{position:relative;max-width:none;margin:0;padding:12px;border-radius:34px;background:#1b1b1e;border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+[data-theme="dark"] .phone.tablet{background:#2a2a2e}
+.phone.tablet .cam{position:absolute;top:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#55555c}
+.phone.tablet .screen{background:var(--phone);border-radius:23px;overflow:hidden}
+.tablet .ph-head{padding:10px 14px 8px}
+.tablet .ph-head .av{width:40px;height:40px}
+.tablet .thread{height:clamp(210px,30vh,280px);min-height:0;overflow-y:auto;scrollbar-width:none;padding:12px 18px 8px}
+.tablet .thread::-webkit-scrollbar{display:none}
+.tablet .chips{padding:6px 18px 8px;min-height:46px}
+.tablet .inputbar{padding:6px 18px 12px}
+@media (min-width:761px){ .tablet .msg{max-width:62%} }
+@media (min-width:1000px){
+  h1#name{width:auto;white-space:nowrap;font-size:clamp(64px,7vw,112px)}
+  .hero-row .me-wrap{position:absolute;left:calc(100% + 22px);bottom:-6px;width:112px}
+}
+@media (max-width:760px){
+  .hero{padding-top:100px}
+  .hello{margin-top:46px}
+  .phone.tablet{padding:9px;border-radius:30px;box-shadow:6px 6px 0 var(--ink)}
+  .phone.tablet .screen{border-radius:22px}
+  .tablet .thread{height:300px;padding:12px 14px 8px}
+}
+#portfolio{padding-top:96px}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
@@ -418,7 +547,7 @@ footer{padding:130px 0 140px;color:var(--muted)}
 <!-- ═════════════ HERO ═════════════ -->
 <header class="hero" id="top">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="wrap wide hero-grid">
+  <div class="wrap wide hero-c">
    <div class="hero-main">
     <div class="status px"><span class="dot"></span><span>open to summer 2027</span></div>
     <div class="hero-row">
@@ -440,22 +569,25 @@ footer{padding:130px 0 140px;color:var(--muted)}
       <span>UC Berkeley ’28</span>
       <span>English / Arabic</span>
     </div>
+    <div class="logos" id="hero-logos"></div>
    </div>
-   <div class="hero-side" id="hello">
-    <h2 class="m-only"><span class="num">01</span><span class="ht">Hello</span></h2>
-    <div class="side-label px d-only"><span>01</span> hello</div>
-  <div class="phone" id="phone">
-    <div class="ph-head">
-      <span class="back">‹</span>
-      <div class="who"><div class="av"><canvas class="me" data-pose="head" data-scale="2.7"></canvas></div><span>Ahmed <i>›</i></span></div>
-      <span class="vid"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--out)"><rect x="1" y="2" width="15" height="12" rx="3"/><path d="M16 7l6-4v10l-6-4"/></svg></span>
+   <div class="hello" id="hello">
+    <div class="side-label px"><span>01</span> hello</div>
+    <div class="phone tablet" id="phone">
+     <i class="cam"></i>
+     <div class="screen">
+      <div class="ph-head">
+        <span class="back">‹</span>
+        <div class="who"><div class="av"><canvas class="me" data-pose="head" data-scale="2"></canvas></div><span>Ahmed <i>›</i></span></div>
+        <span class="vid"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--out)"><rect x="1" y="2" width="15" height="12" rx="3"/><path d="M16 7l6-4v10l-6-4"/></svg></span>
+      </div>
+      <div class="thread" id="thread" aria-live="polite">
+        <div class="stamp">iMessage<br><b>Today</b> <span id="stamp"></span></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="inputbar"><span class="plus">+</span><div class="field">iMessage</div></div>
+     </div>
     </div>
-    <div class="thread" id="thread" aria-live="polite">
-      <div class="stamp">iMessage<br><b>Today</b> <span id="stamp"></span></div>
-    </div>
-    <div class="chips" id="chips"></div>
-    <div class="inputbar"><span class="plus">+</span><div class="field">iMessage</div></div>
-  </div>
    </div>
   </div>
 </header>
@@ -466,6 +598,92 @@ footer{padding:130px 0 140px;color:var(--muted)}
 <!-- ═════════════ PORTFOLIO ═════════════ -->
 <section class="block wrap wide" id="portfolio">
   <h2><span class="num">02</span><span class="ht">Portfolio</span><span class="me-wrap" data-say="10M views!"><canvas class="me" data-pose="wave" data-scale="3"></canvas></span></h2>
+
+  <div class="pf-group"><span class="sq"></span><span class="g-name">Engineering</span></div>
+
+  <article class="window proj reveal" id="p-turbine">
+    <div class="bar"><span>wind_turbine.sldasm</span><span class="btns"><i></i><i></i><i></i></span></div>
+    <div class="proj-head">
+      <div>
+        <span class="role px">Mechanical design · Fall 2026</span>
+        <h3>Lattice-tower wind turbine</h3>
+        <p class="kicker">A 3D-printed wind turbine my team of six designed in SolidWorks: a lattice tower that holds a DC motor 16 inches up, and a three-blade rotor built to get as much power as possible out of a lab fan.</p>
+      </div>
+    </div>
+    <div class="statwall s3 skills">
+      <div><b>FEA</b><span>Stress, deflection and factor-of-safety studies in SolidWorks Simulation, checked against real load tests.</span></div>
+      <div><b>SolidWorks CAD</b><span>Parametric parts, assemblies, exploded views and engineering drawings.</span></div>
+      <div><b>AI simulations</b><span>Used AI agents to simulate several turbine versions in real-world conditions to find the best one.</span></div>
+    </div>
+    <div class="proj-body tb-body">
+      <div class="prose tb-text">
+        <div class="tb-sec">
+          <h4>Objectives</h4>
+          <ul>
+            <li>Most stiffness per gram.</li>
+            <li>No buckling, cracking or loose joints under load.</li>
+            <li>As much power as possible.</li>
+          </ul>
+        </div>
+        <div class="tb-sec">
+          <h4>Outcomes &amp; contributions</h4>
+          <ul>
+            <li>Tower held the full 10.79 N load with no failure: 14.72 N/mm stiffness.</li>
+            <li>FEA predicted 21.71 N/mm. The printed tower came out 32% softer, normal for printed plastic.</li>
+            <li>Peak power of 1,710 mW at 4,675 rpm, 10% efficiency.</li>
+            <li>My part: blade research, test data analysis and the final report.</li>
+          </ul>
+        </div>
+        <div class="tb-sec">
+          <h4>Technical details &amp; skills</h4>
+          <ul>
+            <li><b>Tower:</b> a square space truss that tapers from a 7 × 7 in base in three sections: a 9 in lower tier, a 3 in middle tier and a 4 in mast that ends in an open-top motor cradle.</li>
+            <li><b>Blades:</b> a thin, highly cambered profile based on the SG6043 airfoil, set for a 5–8° angle of attack and twisted from 20° at the root to 4° at the tip. The hub and blades print as one piece and press-fit onto the motor shaft.</li>
+          </ul>
+          <div class="tagset"><i>SolidWorks</i><i>Assemblies</i><i>Engineering drawings</i><i>FEA</i><i>FDM 3D printing</i><i>Airfoil design</i><i>Test data analysis</i></div>
+        </div>
+      </div>
+      <div class="tb-vis">
+        <div class="tb-view" id="tb-view">
+          <canvas id="tb-canvas" aria-label="Interactive 3D model of the wind turbine assembly"></canvas>
+          <div class="tb-labels" id="tb-labels"></div>
+          <div class="tb-read px" id="tb-read" aria-live="polite"></div>
+          <div class="tb-hint px" id="tb-hint">drag to rotate · scroll to zoom</div>
+          <div class="tb-load px" id="tb-load">loading the assembly…</div>
+        </div>
+        <div class="tb-ctrl px" role="group" aria-label="Model view">
+          <button type="button" class="tb-b" data-mode="assembled">assembled</button>
+          <button type="button" class="tb-b" data-mode="exploded">exploded</button>
+          <button type="button" class="tb-b on" data-mode="run">■ stop the motor</button>
+          <button type="button" class="tb-b icon" id="tb-reset" aria-label="Reset view">⟲</button>
+        </div>
+        <p class="tb-cap">The full SolidWorks assembly, pulled from our CAD files. The motor runs through our power test: each step is one load setting we measured.</p>
+      </div>
+    </div>
+    <details class="more">
+      <summary class="px"><span class="open-t">read more · test data, photos &amp; FEA ↓</span><span class="close-t">show less ↑</span></summary>
+    <div class="tb-data in-more">
+      <figure class="tb-chart">
+        <figcaption><b>Power test</b><span>power vs. current at 26 mph, 12 load settings</span></figcaption>
+        <svg id="ch-power" viewBox="0 0 440 250" role="img" aria-label="Power rose with current to a peak of 1710 milliwatts at 675 milliamps, then fell"></svg>
+      </figure>
+      <figure class="tb-chart">
+        <figcaption><b>Stiffness test</b><span>sideways load at the motor vs. how far the top moved</span></figcaption>
+        <svg id="ch-stiff" viewBox="0 0 440 250" role="img" aria-label="FEA predicted 21.7 newtons per millimeter; the test measured 14.7"></svg>
+      </figure>
+    </div>
+      <div class="roll">
+        <div class="roll-label px">the build &amp; the tests</div>
+        <div class="tb-photos">
+          <figure><img src="assets/portfolio/turbine-build.jpg" alt="The printed turbine on the test stand with the motor wired up" loading="lazy"><figcaption>Printed and wired on the stand</figcaption></figure>
+          <figure><img src="assets/portfolio/turbine-stiffness.jpg" alt="Tower clamped down with weights pulling sideways on the motor cradle" loading="lazy"><figcaption>Stiffness test, 1.1 kg on the line</figcaption></figure>
+          <figure><img src="assets/portfolio/turbine-wind.jpg" alt="Measuring wind speed at the rotor with an anemometer" loading="lazy"><figcaption>Measuring wind at the rotor</figcaption></figure>
+          <figure class="wide"><img src="assets/portfolio/turbine-fea-disp.jpg" alt="FEA displacement plot, largest at the motor cradle" loading="lazy"><figcaption>FEA: displacement at 1 N, largest at the cradle</figcaption></figure>
+          <figure class="wide"><img src="assets/portfolio/turbine-fea-stress.jpg" alt="FEA von Mises stress plot, highest in the upper mast braces" loading="lazy"><figcaption>FEA: stress at 1 N, minimum factor of safety 283</figcaption></figure>
+        </div>
+      </div>
+    </details>
+  </article>
 
   <div class="pf-group"><span class="sq"></span><span class="g-name">Marketing</span></div>
 
@@ -559,7 +777,7 @@ footer{padding:130px 0 140px;color:var(--muted)}
 
   <article class="window proj reveal" id="p-rounds">
     <div class="bar"><span>rounds_demo.mp4</span><span class="btns"><i></i><i></i><i></i></span></div>
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/4vAOnwVCXHk?rel=0" title="Rounds demo video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="video" id="rounds-video"><a class="poster" href="https://youtu.be/4vAOnwVCXHk" target="_blank" rel="noopener" aria-label="Play the Rounds demo video"><img src="assets/portfolio/rounds-thumb.jpg" alt="Rounds demo: a nurse logs a blood pressure reading by voice" loading="lazy"><span class="play px">▶ play demo</span></a></div>
     <div class="proj-head">
       <div>
         <span class="role px">Product design lead · Aug 2026</span>
@@ -572,13 +790,13 @@ footer{padding:130px 0 140px;color:var(--muted)}
       </div>
     </div>
   </article>
+
 </section>
 
 <!-- ═════════════ EXPERIENCE ═════════════ -->
 <section class="block wrap wide split" id="work">
   <div class="split-head">
-  <h2><span class="num">03</span><span class="ht">Experience<span class="me-wrap sit" data-say="tap a row ↓"><canvas class="me" data-pose="sit" data-scale="3"></canvas></span></span></h2>
-  <div class="hint">tap any row for details</div>
+  <h2><span class="num">03</span><span class="ht">Experience<span class="me-wrap sit"><canvas class="me" data-pose="sit" data-scale="3"></canvas></span></span></h2>
   </div>
   <div class="reveal split-body">
     <div class="edu">
@@ -691,27 +909,27 @@ const REPLIES = [
 ];
 
 const LOG = [
-  { d: "Feb 2026 – now", role: "Product Manager & Marketing Coordinator", org: "UC Berkeley IT", where: "Berkeley, CA", b: [
+  { d: "Feb 2026 – now", role: "Product Manager & Marketing Coordinator", id: "it", org: "UC Berkeley IT", where: "Berkeley, CA", b: [
     "Mapped IT-support drop-offs by interviewing 100+ students; authored a PRD that reshaped the department roadmap.",
     "Grew helpdesk foot traffic 200% through targeted events and cross-functional GTM launches reaching 15K+ students.",
     "Redesigned UX for 3 university platforms in Figma for ADA accessibility, resolving recurring student navigation issues."
   ]},
-  { d: "Nov 2025 – now", role: "Founder & Creator", org: "@akmtote", where: "Instagram · TikTok · LinkedIn", b: [
+  { d: "Nov 2025 – now", role: "Founder & Creator", id: "akmtote", org: "@akmtote", where: "Instagram · TikTok · LinkedIn", b: [
     "Grew to 10M+ views, 300K+ likes, and 10K+ followers as the “college older brother,” posting tech and college advice.",
     "Raised video retention 200% by A/B testing hooks across audience segments, then doubling down on the winning formats.",
     "Negotiated 20+ brand deals valued at $10K+ (e.g. Poppi, Anua), owning creative direction and deliverables end to end."
   ]},
-  { d: "May 2026 – now", role: "Founder", org: "Elbanna College Consulting", where: "Remote", b: [
+  { d: "May 2026 – now", role: "Founder", id: "ecc", org: "Elbanna College Consulting", where: "Remote", b: [
     "Generated $10K+ in profit by building a client-acquisition strategy and advising model for high school applicants.",
     "Trained and managed 10+ sales development reps across 5+ Gulf countries to source and qualify pre-sales leads.",
     "Built a CRM with a lead-scoring model predicting conversion after pre-sales calls using academic and financial signals."
   ]},
-  { d: "Jun – Jul 2026", role: "Management Consulting Intern", org: "PwC", where: "Cairo, Egypt · Supply Chain & Efficiency", b: [
+  { d: "Jun – Jul 2026", role: "Management Consulting Intern", id: "pwc", org: "PwC", where: "Cairo, Egypt · Supply Chain & Efficiency", b: [
     "Prioritized 100+ suppliers with a weighted scoring framework across localization ability, cost, and ease of onboarding.",
     "Shaped in-country value (ICV) strategy on a $30B+ Saudi airport megaproject to retain procurement spend nationally.",
     "Designed a supplier onboarding and recommendation deck standardizing local vendors on Vision 2030 ICV benchmarks."
   ]},
-  { d: "Oct 2025 – Jan 2026", role: "Product & Growth Intern", org: "FiveW", where: "San Francisco · backed by Ava Labs", b: [
+  { d: "Oct 2025 – Jan 2026", role: "Product & Growth Intern", id: "fivew", org: "FiveW", where: "San Francisco · backed by Ava Labs", b: [
     "Drove 300%+ user growth across AI/ML communities during soft launch by building a multi-channel growth strategy.",
     "Ran 20+ user research interviews and synthesized the insights engineers used to prioritize the UX roadmap for launch.",
     "Produced brand identity and assets leadership used across social media, accelerator applications, decks, and fundraising."
@@ -719,6 +937,7 @@ const LOG = [
 ];
 
 const TOOLKIT = [
+  { d: "Engineering", t: ["SolidWorks","CAD","3D modeling","FEA","Assemblies","Engineering drawings","3D printing"] },
   { d: "Product", t: ["PRD writing","KPI definition","Roadmapping","User research","A/B testing","Go-to-market","Figma"] },
   { d: "Technical", t: ["Python","SQL","LLMs","AI agents","MCP","Prompt engineering","Jira / Confluence"] },
   { d: "Coursework", t: ["Programming & Abstraction","Signals & Information Processing","Prototyping & Fabrication"] }
@@ -821,7 +1040,7 @@ function setupMe(){
 }
 function meFrame(it){
   const t = it.t, blink = t % 17 === 0;
-  if (it.pose === "head") return (blink ? ME.waveBlink : ME.sit0).slice(0, 11).map(r => r.slice(0, 18));
+  if (it.pose === "head") return (blink ? ME.sitBlink : ME.sit0).slice(0, 11).map(r => r.slice(0, 18));
   if (it.pose === "wave") {
     if (blink) return ME.waveBlink;
     const cycle = t % 14;                      // wave for a bit, then rest
@@ -835,7 +1054,8 @@ function drawMe(it){
   drawSprite(it.cv, meFrame(it), mePal(), scale);
 }
 function sayHi(w, quiet){
-  const text = w.dataset.say; if (!text) return;
+  const text = w.dataset.say;
+  if (!text) { if (!quiet) { Sound.unlock(); Sound.blip(); w.classList.remove("jump"); void w.offsetWidth; w.classList.add("jump"); } return; }
   let b = $(".say", w); if (!b) { b = document.createElement("div"); b.className = "say"; w.appendChild(b); }
   b.textContent = text; b.classList.add("on");
   if (!quiet) { Sound.unlock(); Sound.blip(); w.classList.remove("jump"); void w.offsetWidth; w.classList.add("jump"); }
@@ -1039,11 +1259,29 @@ async function startChat(){
   renderChips();
 }
 
+/* ---------- rounds video: plays inline on the live site; YouTube refuses embeds without a real referrer ---------- */
+if (/(^|\.)ahmedmelbanna\.com$|\.github\.io$/.test(location.hostname)) {
+  $("#rounds-video").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/4vAOnwVCXHk?rel=0" title="Rounds demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+}
+
+/* ---------- logos ---------- */
+const LOGOS = { it: { f: "cal", w: 42, h: 34 }, akmtote: { f: "instagram", w: 27, h: 27 }, ecc: { f: "ecc", w: 31, h: 31, dark: 1 }, pwc: { f: "pwc", w: 40, h: 19, dark: 1 }, fivew: { f: "fivew", w: 46, h: 14, dark: 1 } };
+const logoImg = id => { const l = LOGOS[id]; if (!l) return "";
+  const im = (f, c) => `<img class="${c}" src="img/logos/${f}.png" alt="" style="--w:${l.w};--h:${l.h}">`;
+  return l.dark ? im(l.f, "lg on-light") + im(l.f + "-dark", "lg on-dark") : im(l.f, "lg"); };
+$("#hero-logos").innerHTML = Object.keys(LOGOS).map(id => `<a href="#exp-${id}" aria-label="${LOG.find(e => e.id === id).org}"><span>${logoImg(id)}</span></a>`).join("");
+$("#hero-logos").addEventListener("click", ev => {
+  const a = ev.target.closest("a"); if (!a) return; ev.preventDefault();
+  const row = $(a.getAttribute("href")); row.open = true;
+  row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  row.classList.remove("hit"); void row.offsetWidth; row.classList.add("hit");
+});
+
 /* ---------- experience ---------- */
 $("#log").innerHTML = LOG.map((e, i) => `
-  <details open>
+  <details open id="exp-${e.id}">
     <summary>
-      <span class="d">${e.d}</span>
+      <span class="d">${e.d}${LOGOS[e.id] ? `<span class="xl">${logoImg(e.id)}</span>` : ""}</span>
       <h3>${e.role} <span>· ${e.org}</span></h3>
       <span class="tog" aria-hidden="true">+</span>
     </summary>
@@ -1446,5 +1684,6 @@ addEventListener("resize", () => meList.forEach(drawMe));
 const fontsReady = document.fonts ? Promise.race([document.fonts.ready, sleep(1800)]) : sleep(300);
 fontsReady.then(() => { redrawSprites(); heroAssemble(); setTimeout(typeLoop, 1700); });
 </script>
+<script type="module" src="turbine.js"></script>
 </body>
 </html>
